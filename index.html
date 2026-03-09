@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Народни обреди - Пеперуда</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Oswald:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --accent: #2ecc71;
+            --text: #ffffff;
+            --bg: #0f172a;
+            --glass: rgba(255, 255, 255, 0.08);
+            --bullet-color: #2ecc71;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+        }
+
+        /* КОНТЕЙНЕР ЗА ПРОГРЕС ЛЕНТАТА */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        /* САМАТА ЛЕНТА, КОЯТО СЕ ДВИЖИ */
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            box-shadow: 0 0 15px var(--primary);
+            transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .bg-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: var(--secondary);
+            filter: blur(180px);
+            opacity: 0.15;
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        .presentation {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1150px;
+            height: 75vh;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 40px;
+            padding: 60px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            animation: slideIn 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            position: relative;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.9) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4.5rem;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #00d2ff 0%, #2ecc71 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 35px;
+            color: var(--primary);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        p {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            color: #e2e8f0;
+        }
+
+        ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        li {
+            font-size: 1.35rem;
+            margin-bottom: 18px;
+            padding-left: 40px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--bullet-color);
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--bullet-color);
+        }
+
+        .quote-box {
+            background: rgba(0,0,0,0.2);
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 8px solid var(--accent);
+            margin: 25px 0;
+        }
+
+        .quote-text {
+            font-style: italic;
+            font-size: 1.6rem;
+            color: #fff;
+            line-height: 1.4;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 40px;
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        button {
+            padding: 15px 35px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            backdrop-filter: blur(5px);
+        }
+
+        button:hover {
+            background: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+        }
+
+        .slide-num {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: rgba(255,255,255,0.2);
+        }
+
+        .centered {
+            text-align: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-container">
+    <div class="progress-bar" id="myBar"></div>
+</div>
+
+<div class="bg-glow" style="top: -150px; left: -150px;"></div>
+<div class="bg-glow" style="bottom: -150px; right: -150px; background: var(--accent);"></div>
+
+<div class="presentation">
+    <div class="slide active centered">
+        <h1>Народни обреди:<br>Пеперуда</h1>
+        <p style="font-size: 2rem; color: var(--primary);">Обичай за измолване на дъжд</p>
+        <p>Древно езическо наследство и вярата в силата на природата</p>
+        <div class="slide-num">01 / 11</div>
+    </div>
+
+    <div class="slide">
+        <h2>Какво представлява обичаят?</h2>
+        <ul>
+            <li>„Пеперуда“ е един от най-важните календарни обреди в българската фолклорна култура.</li>
+            <li>Изпълнява се в периоди на голямо засушаване (обикновено през май или юни).</li>
+            <li>Основната цел е измолването на благодатен дъжд от небесните сили за спасяване на реколтата.</li>
+            <li>Носи различни имена в различните региони: Пеперуда, Додола, Вай-дудула.</li>
+        </ul>
+        <div class="slide-num">02 / 11</div>
+    </div>
+
+    <div class="slide">
+        <h2>Главното действащо лице</h2>
+        <ul>
+            <li>Обикновено това е малко момиче (сираче или последно дете в семейството), което се счита за „чисто“.</li>
+            <li>Вярва се, че молитвата на невинното дете ще бъде чута най-бързо от висшите сили.</li>
+            <li>Момичето се съблича по риза и се покрива изцяло със зеленина (бръшлян, бъз, бук), за да прилича на самото растение.</li>
+        </ul>
+        <div class="slide-num">03 / 11</div>
+    </div>
+
+    <div class="slide">
+        <h2>Обредното облекло и символика</h2>
+        <ul>
+            <li>Зеленината е символ на живота и вечния кръговрат в природата.</li>
+            <li>Бъз и бръшлян са растения, които обичат влагата и остават зелени дори в най-големите жеги.</li>
+            <li>Разперените ръце на момичето наподобяват крила на пеперуда, откъдето идва и името на ритуала.</li>
+            <li>Символиката е пряка – чрез имитативна магия природата трябва да се „подсети“ да се раззелени отново.</li>
+        </ul>
+        <div class="slide-num">04 / 11</div>
+    </div>
+
+    <div class="slide">
+        <h2>Процесията през селото</h2>
+        <ul>
+            <li>Група девойки обикалят всички къщи в селото, пеейки специални обредни песни.</li>
+            <li>Те носят „Пеперудата“ на ръце или тя танцува пред тях с характерни махове на ръцете.</li>
+            <li>Посещението на всеки дом е задължително, за да бъде благословията обща за цялото селище.</li>
+        </ul>
+        <div class="slide-num">05 / 11</div>
+    </div>
+
+    <div class="slide">
+        <h2>Обредното поливане</h2>
+        <ul>
+            <li>Пред всяка къща стопанката излиза с менче, пълно с „мълчана“ вода.</li>
+            <li>Тя полива „Пеперудата“, докато тя танцува, разпръсквайки капките от зеленината си като истински дъжд.</li>
+            <li>Сводно от поливането стопанката търкулва празно менче – ако се захлупи, се вярва, че годината ще е плодородна.</li>
+        </ul>
+        <div class="slide-num">06 / 11</div>
+    </div>
+
+    <div class="slide">
+        <h2>Обредните песни</h2>
+        <p>Магията на словото е жизненоважна за успеха на ритуала:</p>
+        <div class="quote-box">
+            <div class="quote-text">
+                "Летела е пеперуда, вай-дудула,<br>
+                от орач на копач,<br>
+                daite дъжд, дайте роса,<br>
+                да се роди жито, просо..."
+            </div>
+        </div>
+        <div class="slide-num">07 / 11</div>
+    </div>
+
+    <div class="slide">
+        <h2>Обредната трапеза</h2>
+        <ul>
+            <li>След приключване на обиколката, девойките отиват на брега на местната река.</li>
+            <li>Там те „събличат“ Пеперудата и хвърлят цялата обредна зеленина във водата, за да "потече" дъждът.</li>
+            <li>Домакините даряват участничките с брашно, боб или пари, с които се организира общ обреден обяд за всички.</li>
+        </ul>
+        <div class="slide-num">08 / 11</div>
+    </div>
+
+    <div class="slide">
+        <h2>Връзката с обичая „Герман“</h2>
+        <ul>
+            <li>В Северна България „Пеперуда“ често се изпълнява паралелно с обичая „Герман“.</li>
+            <li>Германът представлява мъжкото начало, което трябва да „измоли“ дъжд директно от облаците.</li>
+            <li>Пеперудата е женското, земно начало – заедно те възстановяват нарушената хармония и природния баланс.</li>
+        </ul>
+        <div class="slide-num">09 / 11</div>
+    </div>
+
+    <div class="slide">
+        <h2>Значението днес</h2>
+        <ul>
+            <li>Обичаят демонстрира изключително дълбоката връзка на българина със земята и уважението към природните цикли.</li>
+            <li>Днес „Пеперуда“ се изпълнява основно като фолклорна възстановка, целяща да съхрани духа на миналото ни.</li>
+            <li>Тези древни обреди са нашето най-ценно духовно богатство и код за националната ни идентичност.</li>
+        </ul>
+        <div class="slide-num">10 / 11</div>
+    </div>
+
+    <div class="slide centered">
+        <h1>Благодаря за вниманието!</h1>
+        <p style="color: var(--accent); font-weight: bold; font-size: 1.8rem; margin-top: 20px;">
+            Надявам се презентацията да ви е била интересна и полезна.
+        </p>
+        <div class="slide-num">11 / 11</div>
+    </div>
+
+    <div class="controls">
+        <button onclick="prevSlide()">Назад</button>
+        <button onclick="nextSlide()">Напред</button>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const progressBar = document.getElementById('myBar');
+
+    function updateProgress() {
+        // Изчисляваме процента: (текущ слайд + 1) / общ брой слайдове * 100
+        const progress = ((currentSlide + 1) / slides.length) * 100;
+        progressBar.style.width = progress + "%";
+    }
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[index].classList.add('active');
+        updateProgress();
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    // Инициализация на прогреса при зареждане
+    updateProgress();
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === "ArrowRight" || e.key === " ") nextSlide();
+        if (e.key === "ArrowLeft") prevSlide();
+    });
+</script>
+
+</body>
+</html>
